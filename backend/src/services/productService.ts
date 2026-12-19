@@ -21,7 +21,10 @@ export function filterAndSortProducts(products: Product[], query: ProductQuery):
 
   const filtered = products.filter((product) => {
     if (search) {
-      const haystack = `${product.name} ${product.sku} ${product.supplier}`.toLowerCase();
+      // INTENTIONAL REGRESSION (Tywin AI demo, branch demo/product-filter-logic):
+      // The product text is no longer lower-cased, but the search term still is, so any
+      // product whose name, SKU or supplier contains capital letters fails to match.
+      const haystack = `${product.name} ${product.sku} ${product.supplier}`;
       if (!haystack.includes(search)) return false;
     }
     if (category && product.category.toLowerCase() !== category) return false;
