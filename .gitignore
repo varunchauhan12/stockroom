@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+coverage/
+
+# Runtime data (created from backend/data/products.seed.json on first start)
+backend/data/products.json
+backend/data/*.tmp
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Tywin run artifacts, if the maintenance system is pointed at this repo
+.tywin/
