@@ -14,7 +14,11 @@ import { parseOrThrow } from '../validation.ts';
 export function productsRouter(service: ProductService): Router {
   const router = Router();
 
-  router.get('/products', async (req, res) => {
+  // INTENTIONAL REGRESSION (Tywin AI demo, branch demo/api-contract-drift):
+  // The product-list route was moved from GET /api/products to GET /api/inventory/products.
+  // The frontend client and the API contract still call GET /api/products, which now returns 404.
+  // Do not fix this by hand; it is the defect Tywin AI is expected to detect and repair.
+  router.get('/inventory/products', async (req, res) => {
     const query = parseOrThrow(ProductQuerySchema, req.query);
     const data = await service.list(query);
     const body: ProductListResponse = { data, meta: { total: data.length } };
