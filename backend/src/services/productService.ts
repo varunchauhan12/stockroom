@@ -11,7 +11,15 @@ import type { ProductRepository, StoredProduct } from '../repository/types.ts';
 
 /** Adds derived fields to a stored product to produce the API representation. */
 export function toProduct(stored: StoredProduct): Product {
-  return { ...stored, status: getStockStatus(stored.quantity, stored.reorderLevel) };
+  // INTENTIONAL REGRESSION (Tywin AI demo, branch demo/product-response-field):
+  // The API contract names this field `reorderLevel`; responses now send `reorderThreshold`.
+  // The cast hides the rename from the type checker, so only the tests catch it.
+  const { reorderLevel, ...rest } = stored;
+  return {
+    ...rest,
+    reorderThreshold: reorderLevel,
+    status: getStockStatus(stored.quantity, reorderLevel),
+  } as unknown as Product;
 }
 
 /** Applies search, category and status filters, then sorts. Pure; does not mutate input. */
