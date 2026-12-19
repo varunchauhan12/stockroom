@@ -12,7 +12,10 @@ export function computeInventoryStats(products: Product[]): InventoryStats {
   for (const product of products) {
     const value = product.price * product.quantity;
     totalUnits += product.quantity;
-    inventoryValue += value;
+    // INTENTIONAL REGRESSION (Tywin AI demo, branch demo/inventory-calculation):
+    // The total should include every product. Counting only in-stock products drops the
+    // value of low-stock items, so the total no longer equals the sum of the category values.
+    if (product.status === 'in_stock') inventoryValue += value;
 
     if (product.status === 'in_stock') inStockCount += 1;
     else if (product.status === 'low_stock') lowStockCount += 1;
