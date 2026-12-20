@@ -143,6 +143,7 @@ export default function App({ client = defaultApi }: { client?: StockroomApi }) 
             onEdit={(product) => setModal({ mode: 'edit', product })}
             onAdjust={handleAdjust}
             pendingIds={pendingIds}
+            onClearFilters={inventory.resetFilters}
           />
         </section>
       </main>

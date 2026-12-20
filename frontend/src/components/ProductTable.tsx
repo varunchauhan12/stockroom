@@ -1,5 +1,5 @@
 import type { Product } from '@stockroom/shared';
-import { Minus, PackageSearch, Pencil, Plus } from 'lucide-react';
+import { Minus, PackageSearch, Pencil, Plus, X } from 'lucide-react';
 import { formatCurrency, formatNumber, formatRelativeDate } from '../lib/format.ts';
 import { StockBadge } from './StockBadge.tsx';
 
@@ -9,6 +9,8 @@ interface ProductTableProps {
   onEdit: (product: Product) => void;
   onAdjust: (product: Product, delta: number) => void;
   pendingIds: ReadonlySet<string>;
+  /** When provided, the empty state offers a button that clears every filter. */
+  onClearFilters?: () => void;
 }
 
 const BAR_COLORS: Record<Product['status'], string> = {
@@ -26,13 +28,23 @@ function stockFill(product: Product): number {
 const iconButton =
   'grid size-7 place-items-center rounded-md border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40';
 
-export function ProductTable({ products, loading, onEdit, onAdjust, pendingIds }: ProductTableProps) {
+export function ProductTable({ products, loading, onEdit, onAdjust, pendingIds, onClearFilters }: ProductTableProps) {
   if (!loading && products.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center gap-2 py-16 text-center">
         <PackageSearch className="size-10 text-slate-300" />
         <p className="text-sm font-medium text-slate-700">No products match your filters</p>
         <p className="text-xs text-slate-500">Try a different search term or clear the filters.</p>
+        {onClearFilters && (
+          <button
+            type="button"
+            onClick={onClearFilters}
+            className="mt-2 inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
+          >
+            <X className="size-4" />
+            Clear filters
+          </button>
+        )}
       </div>
     );
   }
