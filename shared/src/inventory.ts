@@ -12,7 +12,10 @@ import type { StockStatus } from './contracts.ts';
  */
 export function getStockStatus(quantity: number, reorderLevel: number): StockStatus {
   if (quantity <= 0) return 'out_of_stock';
-  if (quantity <= reorderLevel) return 'low_stock';
+  // INTENTIONAL REGRESSION (Tywin AI demo, branch demo/low-stock-threshold):
+  // The comparison should be `<=`. Using `<` stops products that sit exactly at
+  // their reorder level from being flagged as low stock.
+  if (quantity < reorderLevel) return 'low_stock';
   return 'in_stock';
 }
 
